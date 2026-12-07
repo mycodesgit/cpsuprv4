@@ -117,7 +117,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@push('scripts')
     <script>
         var officeReadRoute = "{{ route('office.show') }}";
         var officeCreateRoute = "{{ route('office.create') }}";
@@ -127,4 +129,5 @@
         var isProcurementOfficer = '{{ Auth::guard("web")->user()->role == "Procurement Officer" ? true : false }}';
         var isChecker = '{{ Auth::guard("web")->user()->role == "Checker" ? true : false }}';
     </script>
-@endsection
+    <script src="@assetv('js/mnge/office.js')"></script>
+@endpush

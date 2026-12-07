@@ -115,7 +115,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@push('scripts')
     <script>
         var rolesReadRoute = "{{ route('roles.show') }}";
         var rolesCreateRoute = "{{ route('roles.create') }}";
@@ -125,4 +127,5 @@
         var isProcurementOfficer = '{{ Auth::guard("web")->user()->role == "Procurement Officer" ? true : false }}';
         var isChecker = '{{ Auth::guard("web")->user()->role == "Checker" ? true : false }}';
     </script>
-@endsection
+    <script src="@assetv('js/role/userole.js')"></script>
+@endpush

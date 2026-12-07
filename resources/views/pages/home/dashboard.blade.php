@@ -228,7 +228,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@push('styles')
     <style>
         .calendar-grid {
             display: grid;
@@ -259,12 +261,15 @@
             font-weight: 600;
         }
     </style>
+@endpush
 
+@push('scripts')
     <script>
         window.prChartMonths = @json($chartMonths);
         window.prChartPending = @json($chartPending);
         window.prChartApproved = @json($chartApproved);
+        var dashboardChartDataRoute = "{{ route('dashboard.chart-data') }}";
     </script>
-
-
-@endsection
+    <script src="@assetv('js/dash/dashcalendarAnnounce.js')"></script>
+    <script src="@assetv('js/dash/dashprchart.js')"></script>
+@endpush

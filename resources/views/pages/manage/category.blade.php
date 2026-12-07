@@ -127,7 +127,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@push('scripts')
     <script>
         var categoryReadRoute   = "{{ route('category.show') }}";
         var categoryCreateRoute = "{{ route('category.create') }}";
@@ -137,4 +139,5 @@
         var isProcurementOfficer = '{{ Auth::guard("web")->user()->role == "Procurement Officer" ? true : false }}';
         var isChecker = '{{ Auth::guard("web")->user()->role == "Checker" ? true : false }}';
     </script>
-@endsection
+    <script src="@assetv('js/mnge/category.js')"></script>
+@endpush

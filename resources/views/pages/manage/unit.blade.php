@@ -110,7 +110,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@push('scripts')
     <script>
         var unitReadRoute   = "{{ route('unit.show') }}";
         var unitCreateRoute = "{{ route('unit.create') }}";
@@ -120,4 +122,5 @@
         var isProcurementOfficer = '{{ Auth::guard("web")->user()->role == "Procurement Officer" ? true : false }}';
         var isChecker = '{{ Auth::guard("web")->user()->role == "Checker" ? true : false }}';
     </script>
-@endsection
+    <script src="@assetv('js/mnge/unit.js')"></script>
+@endpush

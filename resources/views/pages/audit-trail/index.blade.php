@@ -6,28 +6,6 @@
 
 @section('body')
 
-    <style>
-        .json-container {
-            background-color: #000000;
-            color: #d4d4d4;
-            padding: 1rem;
-            border-radius: 6px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.875rem;
-            line-height: 1.5;
-            white-space: pre-wrap;
-            word-break: break-word;
-            max-height: 450px;
-            overflow-y: auto;
-        }
-
-        /* JSON Syntax Coloring */
-        .json-key { color: #9cdcfe; font-weight: bold; }       /* Light Blue */
-        .json-string { color: #ce9178; }                    /* Soft Red / Orange */
-        .json-number { color: #b5cea8; }                    /* Light Green */
-        .json-boolean { color: #569cd6; font-weight: bold; }/* Blue */
-        .json-null { color: #569cd6; font-weight: bold; }
-    </style>
 
     <div class="row">
         <div class="col-12">
@@ -357,7 +335,34 @@
             </div>
         </div>
     </div>
+@endsection
 
+@push('styles')
+    <style>
+        .json-container {
+            background-color: #000000;
+            color: #d4d4d4;
+            padding: 1rem;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        /* JSON Syntax Coloring */
+        .json-key { color: #9cdcfe; font-weight: bold; }       /* Light Blue */
+        .json-string { color: #ce9178; }                    /* Soft Red / Orange */
+        .json-number { color: #b5cea8; }                    /* Light Green */
+        .json-boolean { color: #569cd6; font-weight: bold; }/* Blue */
+        .json-null { color: #569cd6; font-weight: bold; }
+    </style>
+@endpush
+
+@push('scripts')
     <script>
         var userAuditReadRoute = "{{ route('audit-trail.show.user') }}";
         var categoryAuditReadRoute = "{{ route('audit-trail.show.category') }}";
@@ -366,4 +371,10 @@
         var officeAuditReadRoute = "{{ route('audit-trail.show.office') }}";
         var yearAuditReadRoute = "{{ route('audit-trail.show.year') }}";
     </script>
-@endsection
+    <script src="@assetv('js/audit/usr.js')"></script>
+    <script src="@assetv('js/audit/catgry.js')"></script>
+    <script src="@assetv('js/audit/unt.js')"></script>
+    <script src="@assetv('js/audit/itm.js')"></script>
+    <script src="@assetv('js/audit/offce.js')"></script>
+    <script src="@assetv('js/audit/yearpr.js')"></script>
+@endpush

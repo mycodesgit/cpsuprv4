@@ -116,7 +116,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@push('scripts')
     <script>
         var yearReadRoute = "{{ route('year.show') }}";
         var yearCreateRoute = "{{ route('year.create') }}";
@@ -126,4 +128,5 @@
         var isProcurementOfficer = '{{ Auth::guard("web")->user()->role == "Procurement Officer" ? true : false }}';
         var isChecker = '{{ Auth::guard("web")->user()->role == "Checker" ? true : false }}';
     </script>
-@endsection
+    <script src="@assetv('js/mnge/year.js')"></script>
+@endpush

@@ -154,7 +154,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@push('scripts')
     <script>
         var itemReadRoute   = "{{ route('item.show') }}";
         var itemCreateRoute = "{{ route('item.create') }}";
@@ -170,4 +172,5 @@
             input.value = formattedValue;
         }
     </script>
-@endsection
+    <script src="@assetv('js/mnge/item.js')"></script>
+@endpush

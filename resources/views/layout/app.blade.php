@@ -11,8 +11,10 @@
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('uilibs/images/cpsulogov4.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('uilibs/images/cpsulogov4.png') }}">
 
-    <link rel="stylesheet" href="{{ asset('uilibs/css/main.css') }}?v={{ time() }}">
-    <link rel="stylesheet" href="{{ asset('uilibs/css/custom.css') }}?v={{ time() }}">
+    {{-- Versioned by file time, not time(): a URL that changes on every request
+         would make wire:navigate load the stylesheet again on every page. --}}
+    <link rel="stylesheet" href="@assetv('uilibs/css/main.css')">
+    <link rel="stylesheet" href="@assetv('uilibs/css/custom.css')">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="{{ asset('uilibs/plugins/fontawesome-free-V6/css/all.min.css') }}">
     <!-- Toastr -->
@@ -28,12 +30,28 @@
     <link rel="stylesheet" href="{{ asset('uilibs/plugins/datatables-buttons/css/buttons.bootstrap4.min.css') }}">
     <!-- fullCalendar -->
     <link rel="stylesheet" href="{{ asset('uilibs/plugins/fullcalendar/fullcalendar.css') }}">
-
+    {{-- Page styles: each page adds its own with @push('styles') --}}
+    @stack('styles')
+    @livewireStyles
+    <script>
+        // DOMContentLoaded only fires on a full page load, not after
+        // wire:navigate. This runs the callback in both cases.
+        window.onPageReady = function (callback) {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', callback, { once: true });
+            } else {
+                callback();
+            }
+        };
+    </script>
 </head>
 
 <body>
-    <div id="overlay" class="overlay"></div>
+    @persist('overlay')
+        <div id="overlay" class="overlay"></div>
+    @endpersist
     <!-- TOPBAR -->
+    @persist('topbar')
     <nav id="topbar" class="navbar bg-white border-bottom fixed-top topbar px-3">
         <button id="toggleBtn" class="d-none d-lg-inline-flex btn btn-light btn-icon btn-sm ">
             <i class="fas fa-bars"></i>
@@ -82,8 +100,10 @@
         </div>
 
     </nav>
+    @endpersist
 
     <!-- SIDEBAR -->
+    @persist('sidebar')
     <aside id="sidebar" class="sidebar">
         <div class="logo-area">
             <div class="d-inline-flex">
@@ -94,6 +114,7 @@
         @include('includes.sidebar')
 
     </aside>
+    @endpersist
 
     <!-- MAINmainCONTENT -->
     <main id="content" class="content py-10">
@@ -113,39 +134,39 @@
 
     <!-- Bootstrap JS -->
 
-    <script type="text/javascript" src="{{ asset('uilibs/js/main.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('uilibs/js/main.js') }}" data-navigate-once></script>
     <!-- jQuery -->
-    <script src="{{ asset('uilibs/plugins/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('uilibs/plugins/jquery/jquery.min.js') }}" data-navigate-once></script>
 
     <!-- DataTables  & Plugins -->
-    <script src="{{ asset('uilibs/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/datatables-responsive/js/dataTables.responsive.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/datatables-responsive/js/responsive.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/datatables-buttons/js/dataTables.buttons.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/datatables-buttons/js/buttons.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/jszip/jszip.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/pdfmake/pdfmake.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/pdfmake/vfs_fonts.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/datatables-buttons/js/buttons.html5.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/datatables-buttons/js/buttons.print.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/datatables-buttons/js/buttons.colVis.min.js') }}"></script>
+    <script src="{{ asset('uilibs/plugins/datatables/jquery.dataTables.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/datatables-responsive/js/dataTables.responsive.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/datatables-responsive/js/responsive.bootstrap4.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/datatables-buttons/js/dataTables.buttons.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/datatables-buttons/js/buttons.bootstrap4.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/jszip/jszip.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/pdfmake/pdfmake.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/pdfmake/vfs_fonts.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/datatables-buttons/js/buttons.html5.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/datatables-buttons/js/buttons.print.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/datatables-buttons/js/buttons.colVis.min.js') }}" data-navigate-once></script>
     <!-- fullCalendar 2.2.5 -->
-    <script src="{{ asset('uilibs/plugins/moment/moment.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/fullcalendar/fullcalendar.js') }}"></script>
+    <script src="{{ asset('uilibs/plugins/moment/moment.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/fullcalendar/fullcalendar.js') }}" data-navigate-once></script>
     <!-- SweetAlert2 -->
-    <script src="{{ asset('uilibs/plugins/sweetalert2/sweetalert2.min.js') }}"></script>
+    <script src="{{ asset('uilibs/plugins/sweetalert2/sweetalert2.min.js') }}" data-navigate-once></script>
     <!-- Toastr -->
-    <script src="{{ asset('uilibs/plugins/toastr/toastr.min.js') }}"></script>
+    <script src="{{ asset('uilibs/plugins/toastr/toastr.min.js') }}" data-navigate-once></script>
     <!-- Select2 -->
-    <script src="{{ asset('uilibs/plugins/select2/js/select2.full.min.js') }}"></script>
+    <script src="{{ asset('uilibs/plugins/select2/js/select2.full.min.js') }}" data-navigate-once></script>
     <!-- ChartJS -->
-    <script src="{{ asset('uilibs/plugins/chart.js/Chart.min.js') }}"></script>
+    <script src="{{ asset('uilibs/plugins/chart.js/Chart.min.js') }}" data-navigate-once></script>
     <!-- ApexCharts (grouped column: Pending vs Approved, Jan-Dec) -->
-    <script src="{{ asset('uilibs/plugins/apexcharts/apexcharts.min.js') }}"></script>
+    <script src="{{ asset('uilibs/plugins/apexcharts/apexcharts.min.js') }}" data-navigate-once></script>
     <!-- Validation JS -->
-    <script src="{{ asset('uilibs/plugins/jquery-validation/jquery.validate.min.js') }}"></script>
-    <script src="{{ asset('uilibs/plugins/jquery-validation/additional-methods.min.js') }}"></script>
+    <script src="{{ asset('uilibs/plugins/jquery-validation/jquery.validate.min.js') }}" data-navigate-once></script>
+    <script src="{{ asset('uilibs/plugins/jquery-validation/additional-methods.min.js') }}" data-navigate-once></script>
 
     <script>
         $(function () {
@@ -160,7 +181,7 @@
                 height: '100',
             })
         });
-        document.addEventListener("DOMContentLoaded", function () {
+        window.onPageReady(function () {
             const cards = document.querySelectorAll('.card-animate');
 
             cards.forEach((card, index) => {
@@ -171,42 +192,14 @@
         });
     </script>
     <!-- Load Chart.js CDN explicitly -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" data-navigate-once></script>
+    <!-- wire:navigate page lifecycle (cleanup between pages, sidebar state) -->
+    <script src="@assetv('js/core/navigate.js')" data-navigate-once></script>
 
 
-    @if (request()->routeIs('dashboard.index'))
-        @include('script.dash.dashcalendarAnnouncejs')
-        @include('script.dash.dashprchartjs')
-    @endif
-    @if (request()->routeIs('category.index'))
-        @include('script.mnge.categoryjs')
-    @endif
-    @if (request()->routeIs('unit.index'))
-        @include('script.mnge.unitjs')
-    @endif
-    @if (request()->routeIs('item.index'))
-        @include('script.mnge.itemjs')
-    @endif
-    @if (request()->routeIs('office.index'))
-        @include('script.mnge.officejs')
-    @endif
-    @if (request()->routeIs('year.index'))
-        @include('script.mnge.yearjs')
-    @endif
-    @if (request()->routeIs('user.index'))
-        @include('script.usr.userjs')
-    @endif
-    @if (request()->routeIs('roles.index'))
-        @include('script.role.userolejs')
-    @endif
-    @if (request()->routeIs('audit-trail.index'))
-        @include('script.audit.usrjs')
-        @include('script.audit.catgryjs')
-        @include('script.audit.untjs')
-        @include('script.audit.itmjs')
-        @include('script.audit.offcejs')
-        @include('script.audit.yearprjs')
-    @endif
+    {{-- Page scripts: each page adds its own with @push('scripts') --}}
+    @stack('scripts')
 
+    @livewireScripts
 </body>
 </html>

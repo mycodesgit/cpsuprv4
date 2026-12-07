@@ -385,7 +385,9 @@
             </div>
         </div>
     </div>
+@endsection
 
+@push('scripts')
     <script>
         var userReadRoute = "{{ route('user.show') }}";
         var userCreateRoute = "{{ route('user.create') }}";
@@ -396,4 +398,5 @@
         var isAdmin = '{{ Auth::guard("web")->user()->role == "Administrator" ? true : false }}';
         var isChecker = '{{ Auth::guard("web")->user()->role == "Checker" ? true : false }}';
     </script>
-@endsection
+    <script src="@assetv('js/usr/user.js')"></script>
+@endpush
